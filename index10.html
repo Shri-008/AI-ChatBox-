@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEUROTHERA AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:#050816;
+    color:white;
+}
+
+/* BACKGROUND */
+
+.background{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    animation:float 10s infinite ease-in-out;
+}
+
+.orb1{
+    width:400px;
+    height:400px;
+    background:#7f5cff;
+    top:-100px;
+    left:-100px;
+}
+
+.orb2{
+    width:300px;
+    height:300px;
+    background:#00d0ff;
+    bottom:-100px;
+    right:-100px;
+}
+
+.orb3{
+    width:250px;
+    height:250px;
+    background:#ff4fd8;
+    top:40%;
+    left:45%;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-30px);
+    }
+}
+
+/* MAIN */
+
+.container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.chatbox{
+    width:100%;
+    max-width:1400px;
+    height:95vh;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border-radius:30px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 0 50px rgba(127,92,255,0.3);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:320px;
+    background:rgba(255,255,255,0.03);
+    border-right:1px solid rgba(255,255,255,0.08);
+    padding:30px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo-icon{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#7f5cff,#00d0ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+}
+
+.logo-text h1{
+    font-size:24px;
+}
+
+.logo-text p{
+    font-size:12px;
+    color:#b0b0b0;
+}
+
+.card{
+    margin-top:30px;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#c7c7c7;
+    font-size:13px;
+    line-height:1.6;
+}
+
+/* CHAT AREA */
+
+.chat-area{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+/* HEADER */
+
+.header{
+    height:90px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#00ff95;
+    box-shadow:0 0 10px #00ff95;
+}
+
+.status h2{
+    font-size:20px;
+}
+
+.status p{
+    font-size:12px;
+    color:#b0b0b0;
+}
+
+.scan{
+    padding:12px 22px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#7f5cff,#00d0ff);
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* MESSAGES */
+
+.messages{
+    flex:1;
+    overflow-y:auto;
+    padding:30px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.message{
+    max-width:75%;
+    padding:18px 22px;
+    border-radius:22px;
+    line-height:1.7;
+    animation:fadeIn .4s ease;
+}
+
+.ai{
+    align-self:flex-start;
+    background:linear-gradient(
+        135deg,
+        rgba(127,92,255,0.25),
+        rgba(0,208,255,0.12)
+    );
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.user{
+    align-self:flex-end;
+    background:rgba(255,255,255,0.08);
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* TYPING */
+
+.typing{
+    display:flex;
+    gap:6px;
+}
+
+.typing span{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:white;
+    animation:typing 1s infinite;
+}
+
+.typing span:nth-child(2){
+    animation-delay:0.2s;
+}
+
+.typing span:nth-child(3){
+    animation-delay:0.4s;
+}
+
+@keyframes typing{
+    0%,100%{
+        opacity:0.2;
+        transform:translateY(0px);
+    }
+    50%{
+        opacity:1;
+        transform:translateY(-5px);
+    }
+}
+
+/* INPUT */
+
+.input-area{
+    height:100px;
+    border-top:1px solid rgba(255,255,255,0.08);
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:20px 30px;
+}
+
+.input{
+    flex:1;
+    height:60px;
+    border:none;
+    outline:none;
+    padding:0 20px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.06);
+    color:white;
+    font-size:15px;
+}
+
+.input::placeholder{
+    color:#aaa;
+}
+
+.send{
+    width:60px;
+    height:60px;
+    border:none;
+    border-radius:18px;
+    background:linear-gradient(135deg,#7f5cff,#00d0ff);
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.send:hover{
+    transform:scale(1.07);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .sidebar{
+        display:none;
+    }
+
+    .message{
+        max-width:90%;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="background">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+</div>
+
+<div class="container">
+
+<div class="chatbox">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<div class="logo-icon">
+🧠
+</div>
+
+<div class="logo-text">
+<h1>NEUROTHERA</h1>
+<p>Emotionally Adaptive AI</p>
+</div>
+
+</div>
+
+<div class="card">
+<h3>Advanced Therapy Engine</h3>
+<p>
+Uses emotional pattern analysis, cognitive reflection,
+behavior prediction, and calming response generation.
+</p>
+</div>
+
+<div class="card">
+<h3>Capabilities</h3>
+<p>
+• Emotional analysis<br>
+• Anxiety detection<br>
+• Burnout prediction<br>
+• Future-state reflection<br>
+• Cognitive healing
+</p>
+</div>
+
+</div>
+
+<!-- CHAT -->
+
+<div class="chat-area">
+
+<div class="header">
+
+<div class="status">
+
+<div class="dot"></div>
+
+<div>
+<h2>Dr. Nova AI</h2>
+<p>Neural Emotional Intelligence Active</p>
+</div>
+
+</div>
+
+<button class="scan">
+Mind Scan
+</button>
+
+</div>
+
+<!-- MESSAGES -->
+
+<div class="messages" id="messages">
+
+<div class="message ai">
+Hello. I am Dr. Nova.  
+How are you feeling emotionally today?
+</div>
+
+</div>
+
+<!-- INPUT -->
+
+<div class="input-area">
+
+<input
+type="text"
+class="input"
+id="input"
+placeholder="Express your emotions freely..."
+>
+
+<button class="send" onclick="sendMessage()">
+➤
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const input = document.getElementById("input");
+const messages = document.getElementById("messages");
+
+/* ENTER KEY */
+
+input.addEventListener("keypress",function(e){
+
+    if(e.key === "Enter"){
+        sendMessage();
+    }
+
+});
+
+/* AI RESPONSES */
+
+const responses = {
+
+    sad:[
+        "I sense emotional exhaustion beneath your words. You may have been carrying too much silently.",
+        "Your emotional energy feels depleted. Rest is not weakness — it's recovery.",
+        "You deserve emotional space to heal, not just survive."
+    ],
+
+    anxiety:[
+        "Your thoughts appear overloaded with future uncertainty.",
+        "Anxiety often comes from trying to control every possible outcome.",
+        "Your nervous system may be stuck in high-alert mode."
+    ],
+
+    happy:[
+        "Your emotional tone feels lighter today.",
+        "That's beautiful progress. Small emotional wins matter.",
+        "Your energy appears more balanced and positive."
+    ],
+
+    default:[
+        "Tell me more about what you are experiencing internally.",
+        "Your emotions are valid. I am listening carefully.",
+        "Your mental state appears layered and complex.",
+        "I detect emotional tension mixed with overthinking.",
+        "You don't need to solve everything at once."
+    ]
+
+};
+
+/* DETECT EMOTION */
+
+function detectEmotion(text){
+
+    text = text.toLowerCase();
+
+    if(
+        text.includes("sad") ||
+        text.includes("depressed") ||
+        text.includes("lonely") ||
+        text.includes("hurt")
+    ){
+        return "sad";
+    }
+
+    if(
+        text.includes("anxiety") ||
+        text.includes("stress") ||
+        text.includes("worried") ||
+        text.includes("panic")
+    ){
+        return "anxiety";
+    }
+
+    if(
+        text.includes("happy") ||
+        text.includes("good") ||
+        text.includes("better") ||
+        text.includes("great")
+    ){
+        return "happy";
+    }
+
+    return "default";
+
+}
+
+/* SEND MESSAGE */
+
+function sendMessage(){
+
+    const text = input.value.trim();
+
+    if(text === "") return;
+
+    // USER MESSAGE
+
+    const userMessage = document.createElement("div");
+
+    userMessage.classList.add("message","user");
+
+    userMessage.innerText = text;
+
+    messages.appendChild(userMessage);
+
+    input.value = "";
+
+    messages.scrollTop = messages.scrollHeight;
+
+    // TYPING
+
+    const typing = document.createElement("div");
+
+    typing.classList.add("message","ai");
+
+    typing.innerHTML = `
+        <div class="typing">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    `;
+
+    messages.appendChild(typing);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    // AI THINKING
+
+    setTimeout(()=>{
+
+        typing.remove();
+
+        const emotion = detectEmotion(text);
+
+        const replyArray = responses[emotion];
+
+        const randomReply =
+            replyArray[
+                Math.floor(Math.random() * replyArray.length)
+            ];
+
+        const aiMessage = document.createElement("div");
+
+        aiMessage.classList.add("message","ai");
+
+        aiMessage.innerText = randomReply;
+
+        messages.appendChild(aiMessage);
+
+        messages.scrollTop = messages.scrollHeight;
+
+    },1500);
+
+}
+
+</script>
+
+</body>
+</html>
